@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silvina Espindola – Asesora en Nutrición & Bienestar Fuxion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --g1: #1A3D1A; --g2: #2E6B2E; --g3: #4A9B3A; --g4: #78C850; --g5: #B8E878;
+  --g6: #E8F8D8; --cream: #FAFDF5; --warm: #F0FAE8; --yellow: #D4E840;
+  --lime: #A8D800; --text: #1A2E1A; --mid: #4A6A4A; --muted: #7A9A7A;
+  --serif: 'Playfair Display', Georgia, serif; --sans: 'Plus Jakarta Sans', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--cream); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--g6); }
+::-webkit-scrollbar-thumb { background: var(--g3); border-radius: 4px; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 3.5rem;
+  background: rgba(250,253,245,0.94); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(78,155,58,0.15); transition: box-shadow 0.3s;
+}
+.nav-logo { display: flex; align-items: center; gap: 0.7rem; }
+.nav-logo-dot { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--g3), var(--g4)); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; color: white; }
+.nav-logo-text { font-family: var(--serif); font-size: 1.1rem; color: var(--g1); font-weight: 700; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 0.78rem; font-weight: 500; color: var(--mid); letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--g3); }
+.nav-cta { background: var(--g1); color: var(--g5); padding: 0.6rem 1.6rem; border-radius: 50px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; transition: all 0.22s; }
+.nav-cta:hover { background: var(--g4); color: var(--g1); }
+
+#hero { min-height: 100vh; background: var(--g1); position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 7rem 3.5rem 4rem; }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; pointer-events: none; }
+.hero-orb-1 { width: 600px; height: 600px; background: var(--g3); top: -200px; right: -100px; }
+.hero-orb-2 { width: 400px; height: 400px; background: var(--g4); bottom: -100px; left: 10%; opacity: 0.2; }
+.hero-orb-3 { width: 200px; height: 200px; background: var(--yellow); top: 30%; left: 40%; opacity: 0.15; }
+.hero-left { position: relative; z-index: 2; }
+.hero-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(120,200,80,0.18); border: 1px solid rgba(120,200,80,0.35); color: var(--g5); padding: 0.4rem 1.1rem; border-radius: 50px; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.8rem; }
+.hero-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--g4); }
+h1.hero-title { font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.6rem); font-weight: 700; line-height: 1.06; color: white; margin-bottom: 1.5rem; }
+h1.hero-title em { color: var(--g4); font-style: italic; }
+.hero-sub { font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65); max-width: 460px; line-height: 1.85; margin-bottom: 2.5rem; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-lime { background: var(--g4); color: var(--g1); padding: 0.95rem 2.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; transition: all 0.22s; display: inline-block; border: 2px solid var(--g4); }
+.btn-lime:hover { background: var(--yellow); border-color: var(--yellow); transform: translateY(-2px); }
+.btn-ghost { border: 2px solid rgba(255,255,255,0.25); color: white; padding: 0.95rem 2.2rem; border-radius: 50px; font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: all 0.22s; display: inline-block; }
+.btn-ghost:hover { border-color: var(--g4); color: var(--g4); }
+.hero-right { position: relative; z-index: 2; display: flex; justify-content: center; }
+.hero-card-wrap { position: relative; width: 340px; display: flex; flex-direction: column; gap: 1rem; }
+.hero-profile-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 2rem; backdrop-filter: blur(16px); }
+.hero-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--g3), var(--g4)); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 1.8rem; color: white; font-style: italic; margin-bottom: 1rem; border: 3px solid rgba(120,200,80,0.4); }
+.hero-profile-name { font-family: var(--serif); font-size: 1.4rem; color: white; margin-bottom: 0.2rem; }
+.hero-profile-role { font-size: 0.8rem; color: var(--g5); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.2rem; }
+.hero-stats-row { display: flex; gap: 1rem; }
+.hstat { text-align: center; flex: 1; }
+.hstat-num { font-family: var(--serif); font-size: 1.5rem; color: var(--g4); font-weight: 700; }
+.hstat-lbl { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; }
+.hero-floating { background: rgba(255,255,255,0.08); border: 1px solid rgba(120,200,80,0.25); border-radius: 16px; padding: 1rem 1.2rem; backdrop-filter: blur(16px); display: flex; align-items: center; gap: 0.8rem; }
+.hf-icon { font-size: 1.4rem; }
+.hf-text { font-size: 0.8rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+.hf-sub { font-size: 0.7rem; color: rgba(255,255,255,0.45); }
+
+section { padding: 5.5rem 3.5rem; }
+.stag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g3); margin-bottom: 0.7rem; }
+.stitle { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.1; color: var(--g1); margin-bottom: 1rem; }
+.stitle em { color: var(--g3); font-style: italic; }
+.ssub { font-size: 1rem; color: var(--mid); max-width: 540px; line-height: 1.8; font-weight: 300; }
+
+#sobre { background: white; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.sobre-text p { font-size: 0.95rem; color: var(--mid); line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem; }
+.sobre-text p strong { color: var(--g1); font-weight: 600; }
+.sobre-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.chip { font-size: 0.75rem; font-weight: 500; padding: 0.4rem 1rem; border-radius: 50px; background: var(--g6); color: var(--g2); border: 1px solid rgba(78,155,58,0.2); }
+.exp-timeline { display: flex; flex-direction: column; }
+.exp-item { display: flex; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--g6); }
+.exp-item:last-child { border-bottom: none; }
+.exp-dot-wrap { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+.exp-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--g3); flex-shrink: 0; }
+.exp-line { width: 2px; background: var(--g6); flex: 1; margin-top: 4px; min-height: 20px; }
+.exp-item:last-child .exp-line { display: none; }
+.exp-body { flex: 1; }
+.exp-period { font-size: 0.7rem; font-weight: 600; color: var(--g3); text-transform: uppercase; letter-spacing: 0.08em; }
+.exp-role { font-size: 1rem; font-weight: 600; color: var(--g1); margin: 0.2rem 0 0.1rem; }
+.exp-company { font-size: 0.82rem; color: var(--muted); }
+.exp-bullets { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.exp-bullets li { font-size: 0.78rem; color: var(--mid); list-style: none; display: flex; gap: 0.5rem; }
+.exp-bullets li::before { content: '›'; color: var(--g3); font-weight: 600; }
+
+#productos { background: var(--g1); position: relative; overflow: hidden; }
+#productos::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g3), var(--g4), var(--yellow)); }
+.productos-orb { position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; }
+.productos-orb-1 { width: 500px; height: 500px; background: var(--g3); opacity: 0.12; top: -100px; right: -100px; }
+.productos-orb-2 { width: 300px; height: 300px; background: var(--g4); opacity: 0.08; bottom: -50px; left: 10%; }
+.productos-header { max-width: 700px; margin-bottom: 3.5rem; position: relative; z-index: 1; }
+.productos-header .stag { color: var(--g4); }
+.productos-header .stitle { color: white; }
+.productos-header .ssub { color: rgba(255,255,255,0.6); }
+.productos-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+.ptab { padding: 0.5rem 1.2rem; border-radius: 50px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.55); cursor: pointer; background: transparent; transition: all 0.2s; }
+.ptab.active, .ptab:hover { border-color: var(--g4); color: var(--g4); background: rgba(120,200,80,0.08); }
+.productos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; position: relative; z-index: 1; }
+.prod-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 1.8rem 1.6rem; transition: all 0.25s; }
+.prod-card:hover { background: rgba(120,200,80,0.1); border-color: rgba(120,200,80,0.35); transform: translateY(-4px); }
+.prod-line-badge { display: inline-block; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 50px; margin-bottom: 1.1rem; }
+.badge-energia { background: rgba(212,232,64,0.15); color: var(--yellow); border: 1px solid rgba(212,232,64,0.3); }
+.badge-limpia { background: rgba(78,155,58,0.15); color: var(--g4); border: 1px solid rgba(78,155,58,0.3); }
+.badge-peso { background: rgba(168,216,0,0.15); color: var(--lime); border: 1px solid rgba(168,216,0,0.3); }
+.badge-inmuno { background: rgba(120,200,80,0.15); color: #90D060; border: 1px solid rgba(120,200,80,0.3); }
+.badge-sport { background: rgba(255,200,50,0.12); color: #FFD060; border: 1px solid rgba(255,200,50,0.25); }
+.prod-name { font-family: var(--serif); font-size: 1.25rem; color: white; margin-bottom: 0.5rem; font-weight: 700; }
+.prod-desc { font-size: 0.82rem; color: rgba(255,255,255,0.58); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+.prod-bens { display: flex; flex-direction: column; gap: 0.35rem; }
+.prod-ben { font-size: 0.76rem; color: rgba(255,255,255,0.72); display: flex; align-items: flex-start; gap: 0.5rem; }
+.prod-ben::before { content: '✓'; color: var(--g4); font-weight: 700; flex-shrink: 0; }
+.prod-ask { margin-top: 1.3rem; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--g4); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+.prod-ask:hover { color: var(--yellow); }
+.prod-ask::after { content: ' →'; }
+
+#servicios { background: var(--warm); }
+.servicios-inner { max-width: 1100px; margin: 0 auto; }
+.servicios-header { text-align: center; margin-bottom: 3.5rem; }
+.servicios-header .ssub { margin: 0 auto; }
+.servicios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.sv-card { background: white; border-radius: 22px; padding: 2.2rem 2rem; border: 1px solid rgba(78,155,58,0.1); transition: all 0.25s; position: relative; overflow: hidden; }
+.sv-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--g3), var(--g4)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.sv-card:hover::before { transform: scaleX(1); }
+.sv-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,61,26,0.1); }
+.sv-icon { width: 54px; height: 54px; border-radius: 16px; background: var(--g6); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.5rem; }
+.sv-title { font-family: var(--serif); font-size: 1.3rem; color: var(--g1); margin-bottom: 0.7rem; font-weight: 700; }
+.sv-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.75; font-weight: 300; margin-bottom: 1.2rem; }
+.sv-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.sv-list li { font-size: 0.8rem; color: var(--mid); display: flex; align-items: center; gap: 0.6rem; }
+.sv-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--g3); flex-shrink: 0; }
+
+#ejercicios { background: white; }
+.ej-header { text-align: center; margin-bottom: 3.5rem; }
+.ej-header .ssub { margin: 0 auto; }
+.ej-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+.ej-card { border-radius: 22px; overflow: hidden; border: 1px solid rgba(78,155,58,0.12); transition: transform 0.22s, box-shadow 0.22s; }
+.ej-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(26,61,26,0.08); }
+.ej-header-band { padding: 1.6rem 1.8rem; display: flex; align-items: center; justify-content: space-between; }
+.ej-card:nth-child(1) .ej-header-band { background: var(--g1); }
+.ej-card:nth-child(2) .ej-header-band { background: var(--g2); }
+.ej-card:nth-child(3) .ej-header-band { background: #1C4A1C; }
+.ej-card:nth-child(4) .ej-header-band { background: #2A5A2A; }
+.ej-title-band { font-family: var(--serif); font-size: 1.2rem; color: white; font-weight: 700; }
+.ej-badge-band { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 50px; background: rgba(255,255,255,0.15); color: var(--g5); }
+.ej-body { background: white; padding: 1.6rem 1.8rem; }
+.ej-tip { font-size: 0.82rem; color: var(--mid); font-style: italic; margin-bottom: 1.2rem; font-weight: 300; line-height: 1.7; padding-bottom: 1rem; border-bottom: 1px solid var(--g6); }
+.ej-ejercicios { display: flex; flex-direction: column; gap: 0.6rem; }
+.ej-ex { display: flex; align-items: center; justify-content: space-between; padding: 0.65rem 0.9rem; border-radius: 10px; background: var(--g6); transition: background 0.2s; }
+.ej-ex:hover { background: #d8f0c0; }
+.ej-ex-name { font-size: 0.82rem; font-weight: 500; color: var(--g1); }
+.ej-ex-detail { font-size: 0.72rem; color: var(--g3); font-weight: 600; }
+.ej-fuxion-tip { margin-top: 1.2rem; display: flex; align-items: flex-start; gap: 0.6rem; background: rgba(120,200,80,0.08); border-radius: 10px; padding: 0.8rem 1rem; border-left: 3px solid var(--g3); }
+.ej-fuxion-tip-icon { font-size: 1rem; flex-shrink: 0; }
+.ej-fuxion-tip-text { font-size: 0.76rem; color: var(--mid); line-height: 1.6; }
+.ej-fuxion-tip-text strong { color: var(--g2); }
+
+#testimonios { background: var(--warm); }
+.test-header { text-align: center; margin-bottom: 3.5rem; }
+.test-header .ssub { margin: 0 auto; }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+.test-card { background: white; border-radius: 20px; padding: 1.8rem; border: 1px solid rgba(78,155,58,0.1); transition: transform 0.2s; }
+.test-card:hover { transform: translateY(-4px); }
+.test-stars { color: var(--g3); font-size: 0.9rem; margin-bottom: 1rem; }
+.test-text { font-family: var(--serif); font-size: 1.05rem; font-weight: 400; color: var(--g1); line-height: 1.7; font-style: italic; margin-bottom: 1.4rem; }
+.test-author { display: flex; align-items: center; gap: 0.8rem; }
+.test-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--g3), var(--g4)); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: white; }
+.test-name { font-size: 0.83rem; font-weight: 600; color: var(--g1); }
+.test-loc { font-size: 0.72rem; color: var(--muted); }
+
+#faq { background: white; }
+.faq-inner { max-width: 800px; margin: 0 auto; }
+.faq-header { text-align: center; margin-bottom: 3rem; }
+.faq-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.faq-item { border: 1px solid rgba(78,155,58,0.15); border-radius: 16px; overflow: hidden; }
+.faq-q { width: 100%; text-align: left; background: white; padding: 1.2rem 1.5rem; font-size: 0.92rem; font-weight: 600; color: var(--g1); cursor: pointer; border: none; display: flex; align-items: center; justify-content: space-between; transition: background 0.2s; font-family: var(--sans); }
+.faq-q:hover, .faq-q.open { background: var(--g6); }
+.faq-icon { font-size: 1.2rem; color: var(--g3); transition: transform 0.25s; }
+.faq-q.open .faq-icon { transform: rotate(45deg); }
+.faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.87rem; color: var(--mid); line-height: 1.8; font-weight: 300; background: var(--g6); }
+.faq-a.open { display: block; }
+
+#contacto { background: linear-gradient(135deg, var(--g1) 0%, #0D2410 100%); position: relative; overflow: hidden; text-align: center; padding: 6rem 3.5rem; }
+.contacto-glow { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; }
+.cg1 { width: 600px; height: 600px; background: var(--g3); opacity: 0.15; top: -200px; left: 50%; transform: translateX(-50%); }
+#contacto .stag { color: var(--g4); }
+#contacto .stitle { color: white; }
+#contacto .ssub { color: rgba(255,255,255,0.55); margin: 0 auto 3rem; max-width: 520px; }
+.contact-grid { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; position: relative; z-index: 1; }
+.ccard { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 1.6rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; min-width: 160px; text-decoration: none; transition: all 0.22s; }
+.ccard:hover { background: rgba(120,200,80,0.15); border-color: rgba(120,200,80,0.4); transform: translateY(-4px); }
+.ccard-icon { font-size: 1.8rem; }
+.ccard-label { font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+.ccard-val { font-size: 0.85rem; font-weight: 500; color: white; }
+.ccard.wa:hover { background: rgba(37,211,102,0.2); border-color: rgba(37,211,102,0.4); }
+.btn-cta-big { display: inline-block; background: var(--g4); color: var(--g1); padding: 1.1rem 3rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em; text-decoration: none; margin-bottom: 2rem; transition: all 0.22s; position: relative; z-index: 1; }
+.btn-cta-big:hover { background: var(--yellow); transform: translateY(-2px); }
+.contact-note { font-size: 0.78rem; color: rgba(255,255,255,0.35); letter-spacing: 0.04em; position: relative; z-index: 1; }
+
+footer { background: #081008; color: rgba(255,255,255,0.3); text-align: center; padding: 1.8rem; font-size: 0.76rem; letter-spacing: 0.06em; }
+footer strong { color: rgba(255,255,255,0.55); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: 0.1s; } .rd2 { transition-delay: 0.2s; } .rd3 { transition-delay: 0.3s; }
+
+@media (max-width: 960px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2.5rem; }
+  .hero-right { order: -1; }
+  .hero-card-wrap { width: 100%; max-width: 380px; }
+  #sobre { grid-template-columns: 1fr; gap: 2rem; }
+  .productos-grid, .servicios-grid, .ej-grid, .test-grid { grid-template-columns: 1fr; }
+  #contacto { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-dot">SE</div>
+    <span class="nav-logo-text">Silvina Espindola</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#productos">Fuxion</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#ejercicios">Ejercicios</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Consulta gratis</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-left">
+    <span class="hero-pill">Asesora Autorizada Fuxion · Pico Truncado</span>
+    <h1 class="hero-title">Tu energía,<br>tu salud, <em>tu mejor</em><br>versión</h1>
+    <p class="hero-sub">Asesoramiento personalizado en nutrición funcional, complementos nutracéuticos Fuxion y hábitos de bienestar. Más de 15 años acompañando personas hacia una vida más plena.</p>
+    <div class="hero-btns">
+      <a href="#contacto" class="btn-lime">Empezar ahora →</a>
+      <a href="#productos" class="btn-ghost">Ver productos Fuxion</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-wrap">
+      <div class="hero-profile-card">
+        <div class="hero-avatar">SE</div>
+        <div class="hero-profile-name">Silvina Espindola</div>
+        <div class="hero-profile-role">Asesora en Nutrición & Bienestar</div>
+        <div class="hero-stats-row">
+          <div class="hstat"><div class="hstat-num">15+</div><div class="hstat-lbl">Años exp.</div></div>
+          <div class="hstat"><div class="hstat-num">100+</div><div class="hstat-lbl">Clientes</div></div>
+          <div class="hstat"><div class="hstat-num">∞</div><div class="hstat-lbl">Dedicación</div></div>
+        </div>
+      </div>
+      <div class="hero-floating">
+        <div class="hf-icon">🌿</div>
+        <div><div class="hf-text">Productos 100% nutracéuticos</div><div class="hf-sub">Línea completa Fuxion disponible</div></div>
+      </div>
+      <div class="hero-floating">
+        <div class="hf-icon">⚡</div>
+        <div><div class="hf-text">Primera consulta gratuita</div><div class="hf-sub">Asesoría personalizada sin compromiso</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="sobre-text reveal">
+    <p class="stag">Sobre mí</p>
+    <h2 class="stitle">Pasión por el <em>bienestar</em> que se nota</h2>
+    <p>Soy Silvina Edith Espindola, asesora en nutrición y distribuidora autorizada de productos Fuxion en Pico Truncado, Santa Cruz. Mi camino en la salud natural nació de una pasión genuina por <strong>mejorar la calidad de vida</strong> de las personas que me rodean.</p>
+    <p>Mi formación en <strong>Gestión Administrativa Empresarial</strong> y <strong>Administración de PyMES</strong>, sumada a más de 15 años de trayectoria comercial, me permiten brindar un servicio profesional, ordenado y orientado a resultados reales.</p>
+    <p>Trabajo con la línea completa de Fuxion porque creo en la ciencia detrás de sus fórmulas: la <strong>fusión de saberes ancestrales andinos, amazónicos y asiáticos</strong> con biotecnología de vanguardia. No vendo productos, acompaño procesos de transformación.</p>
+    <div class="sobre-chips">
+      <span class="chip">Nutrición funcional</span><span class="chip">Nutracéuticos Fuxion</span>
+      <span class="chip">Control de peso</span><span class="chip">Energía natural</span>
+      <span class="chip">Bienestar integral</span><span class="chip">Administración PyMES</span>
+    </div>
+  </div>
+  <div class="exp-timeline reveal rd2">
+    <div class="exp-item">
+      <div class="exp-dot-wrap"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <div class="exp-period">2023 – Actualidad</div>
+        <div class="exp-role">Asesora en productos nutricionales</div>
+        <div class="exp-company">Fuxion – Bebidas nutracéuticas & bienestar</div>
+        <ul class="exp-bullets"><li>Asesoramiento personalizado a clientes</li><li>Desarrollo y fidelización de cartera</li><li>Estrategias de venta directa</li></ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot-wrap"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <div class="exp-period">2018 – 2023</div>
+        <div class="exp-role">Asesora comercial & referente de sucursal</div>
+        <div class="exp-company">Musimundo</div>
+        <ul class="exp-bullets"><li>Atención al cliente y ventas</li><li>Gestión de créditos y facturación</li><li>Supervisión de equipo en ausencia gerencial</li></ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot-wrap"><div class="exp-dot"></div><div class="exp-line"></div></div>
+      <div class="exp-body">
+        <div class="exp-period">2014 – 2018</div>
+        <div class="exp-role">Encargada general</div>
+        <div class="exp-company">Super Muebles</div>
+        <ul class="exp-bullets"><li>Ventas, cobranza y facturación</li><li>Cierres mensuales y anuales</li><li>Control de stock e inventario</li></ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot-wrap"><div class="exp-dot"></div></div>
+      <div class="exp-body">
+        <div class="exp-period">2012 – 2021 · Formación</div>
+        <div class="exp-role">Gestión Administrativa Empresarial</div>
+        <div class="exp-company">Administración de PyMES · Excel, Word, PowerPoint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="productos-orb productos-orb-1"></div>
+  <div class="productos-orb productos-orb-2"></div>
+  <div class="productos-header reveal">
+    <p class="stag">Catálogo Fuxion</p>
+    <h2 class="stitle" style="color:white">Productos que <em style="color:var(--g4)">transforman</em> tu salud</h2>
+    <p class="ssub">Bebidas funcionales en sticks que combinan saberes ancestrales andinos, amazónicos y asiáticos con biotecnología de punta. Sin cápsulas, sin pastillas.</p>
+  </div>
+  <div class="productos-tabs reveal">
+    <button class="ptab active" onclick="filterProds(this,'all')">Todos</button>
+    <button class="ptab" onclick="filterProds(this,'energia')">Energía</button>
+    <button class="ptab" onclick="filterProds(this,'limpia')">Limpieza</button>
+    <button class="ptab" onclick="filterProds(this,'peso')">Control de peso</button>
+    <button class="ptab" onclick="filterProds(this,'inmuno')">Inmunológica</button>
+    <button class="ptab" onclick="filterProds(this,'sport')">Sport</button>
+  </div>
+  <div class="productos-grid reveal" id="prodGrid">
+    <div class="prod-card" data-cat="energia">
+      <span class="prod-line-badge badge-energia">Revitaliza · Energía</span>
+      <div class="prod-name">Vita Xtra T+</div>
+      <p class="prod-desc">Bebida antioxidante y energizante con extractos frutales y vegetales. Energía limpia y sostenida todo el día, sin estimulantes artificiales.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Maíz morado + Guayusa + Maca + Ginseng</div>
+        <div class="prod-ben">Energía sostenida sin rebote</div>
+        <div class="prod-ben">Mejora rendimiento físico y mental</div>
+        <div class="prod-ben">Potentes antioxidantes naturales</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="peso">
+      <span class="prod-line-badge badge-peso">Control de peso</span>
+      <div class="prod-name">Thermo T3</div>
+      <p class="prod-desc">Mix de tres tés con limón y extractos vegetales que promueve el metabolismo de las grasas. Ideal tomarlo antes de ejercitarse.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Té rojo, verde y blanco + L-Carnitina</div>
+        <div class="prod-ben">Quema de grasa como fuente de energía</div>
+        <div class="prod-ben">Acelera el metabolismo</div>
+        <div class="prod-ben">Sabor limón, muy agradable</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="limpia">
+      <span class="prod-line-badge badge-limpia">Limpieza · Detox</span>
+      <div class="prod-name">Prunex 1</div>
+      <p class="prod-desc">Complemento a base de extracto de ciruelas y fibras para favorecer el tránsito intestinal, la limpieza y desintoxicación del organismo.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Extracto de ciruela concentrado</div>
+        <div class="prod-ben">Mejora el tránsito intestinal</div>
+        <div class="prod-ben">Elimina toxinas acumuladas</div>
+        <div class="prod-ben">Primer paso del Sistema Base Fuxion</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="limpia">
+      <span class="prod-line-badge badge-limpia">Limpieza · Flora</span>
+      <div class="prod-name">Flora Liv</div>
+      <p class="prod-desc">Probióticos y prebióticos activos para recuperar y equilibrar la flora intestinal. Ideal después de tratamientos o para el día a día.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Probióticos + prebióticos activos</div>
+        <div class="prod-ben">Restaura el equilibrio intestinal</div>
+        <div class="prod-ben">Previene trastornos digestivos</div>
+        <div class="prod-ben">Refuerza el sistema inmune</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="inmuno">
+      <span class="prod-line-badge badge-inmuno">Inmunológica</span>
+      <div class="prod-name">Berry Balance</div>
+      <p class="prod-desc">Concentrado de antioxidantes de bayas que protege el sistema urinario, previene retención de líquidos y equilibra la flora protectora.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Cranberry + Acaí Berry + Camu Camu</div>
+        <div class="prod-ben">Protege el tracto urinario</div>
+        <div class="prod-ben">Previene retención de líquidos</div>
+        <div class="prod-ben">Vitaminas C y E + calcio orgánico</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="peso">
+      <span class="prod-line-badge badge-peso">Control de peso</span>
+      <div class="prod-name">NoCarb-T</div>
+      <p class="prod-desc">Infusión de manzana y canela con fibras solubles que modula la absorción de carbohidratos y apoya el metabolismo de la glucosa.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Yacón + Acacia + Inulina + Pectina</div>
+        <div class="prod-ben">Regula absorción de carbohidratos</div>
+        <div class="prod-ben">Sabor manzana y canela</div>
+        <div class="prod-ben">Ideal en dietas bajas en carbohidratos</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="sport">
+      <span class="prod-line-badge badge-sport">Línea Sport</span>
+      <div class="prod-name">Pre Sport</div>
+      <p class="prod-desc">Fórmula pre-entrenamiento con creatina, citrulina, beta-alanina y yerba mate que potencia energía, resistencia y concentración.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Creatina + Citrulina + Beta-alanina</div>
+        <div class="prod-ben">Electrolitos + Yerba mate</div>
+        <div class="prod-ben">Máximo rendimiento en el entreno</div>
+        <div class="prod-ben">Concentración y foco mental</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="sport">
+      <span class="prod-line-badge badge-sport">Línea Sport</span>
+      <div class="prod-name">Xpeed</div>
+      <p class="prod-desc">Bebida isotónica con Palatinosa de remolacha, electrolitos y agua de coco amazónico para hidratación de alto rendimiento.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Potasio, sodio, calcio y magnesio</div>
+        <div class="prod-ben">Agua de coco amazónico + Zinc + Cromo</div>
+        <div class="prod-ben">Hidratación durante el entrenamiento</div>
+        <div class="prod-ben">Recuperación muscular rápida</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+    <div class="prod-card" data-cat="energia">
+      <span class="prod-line-badge badge-energia">Vigor Mental</span>
+      <div class="prod-name">ON (Vigor Mental)</div>
+      <p class="prod-desc">Fórmula nootrópica para el rendimiento cognitivo que mejora la concentración, el estado de ánimo y la claridad mental de forma natural.</p>
+      <div class="prod-bens">
+        <div class="prod-ben">Extractos nootrópicos naturales</div>
+        <div class="prod-ben">Concentración y claridad mental</div>
+        <div class="prod-ben">Mejora el estado de ánimo</div>
+        <div class="prod-ben">Sin rebote ni dependencia</div>
+      </div>
+      <a href="#contacto" class="prod-ask">Consultar precio</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="servicios-inner">
+    <div class="servicios-header reveal">
+      <p class="stag">Lo que ofrezco</p>
+      <h2 class="stitle">Servicios <em>a tu medida</em></h2>
+      <p class="ssub">Cada consulta es única. Me tomo el tiempo de conocerte, entender tus metas y diseñar la mejor estrategia para vos.</p>
+    </div>
+    <div class="servicios-grid">
+      <div class="sv-card reveal">
+        <div class="sv-icon">🌿</div>
+        <h3 class="sv-title">Asesoría nutricional</h3>
+        <p class="sv-desc">Evaluación personalizada de tus hábitos y recomendación de complementos Fuxion según tus objetivos específicos.</p>
+        <ul class="sv-list"><li>Consulta inicial sin cargo</li><li>Plan de suplementación personalizado</li><li>Seguimiento quincenal o mensual</li><li>Ajuste según evolución</li><li>Orientación en hábitos alimenticios</li></ul>
+      </div>
+      <div class="sv-card reveal rd1">
+        <div class="sv-icon">🛒</div>
+        <h3 class="sv-title">Venta y distribución Fuxion</h3>
+        <p class="sv-desc">Acceso a la línea completa de productos Fuxion con asesoría incluida, pedidos y packs especiales según tus necesidades.</p>
+        <ul class="sv-list"><li>Catálogo completo disponible</li><li>Packs personalizados por objetivo</li><li>Pedidos con entrega</li><li>Precios preferenciales</li><li>Reposición periódica programada</li></ul>
+      </div>
+      <div class="sv-card reveal rd2">
+        <div class="sv-icon">💪</div>
+        <h3 class="sv-title">Plan bienestar integral</h3>
+        <p class="sv-desc">Acompañamiento completo que combina nutrición, suplementación Fuxion y recomendaciones de actividad física para resultados duraderos.</p>
+        <ul class="sv-list"><li>Diagnóstico inicial completo</li><li>Combinación nutrición + suplementos</li><li>Guía de rutinas de ejercicio</li><li>Control de evolución mensual</li><li>Soporte por WhatsApp continuo</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ejercicios">
+  <div class="ej-header reveal">
+    <p class="stag">Movimiento + Nutrición</p>
+    <h2 class="stitle">Rutinas de <em>ejercicio</em> recomendadas</h2>
+    <p class="ssub">El ejercicio potencia los resultados de los productos Fuxion. Rutinas simples y efectivas para cada objetivo, sin necesidad de ir al gimnasio.</p>
+  </div>
+  <div class="ej-grid">
+    <div class="ej-card reveal">
+      <div class="ej-header-band">
+        <div class="ej-title-band">Control de peso</div>
+        <div class="ej-badge-band">3–4 veces/semana</div>
+      </div>
+      <div class="ej-body">
+        <p class="ej-tip">"La constancia supera a la intensidad. Empezá despacio y sumá intensidad semana a semana."</p>
+        <div class="ej-ejercicios">
+          <div class="ej-ex"><span class="ej-ex-name">Caminata rápida</span><span class="ej-ex-detail">30–45 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Sentadillas</span><span class="ej-ex-detail">3 × 15 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Jumping jacks</span><span class="ej-ex-detail">3 × 1 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Plancha abdominal</span><span class="ej-ex-detail">3 × 30 seg</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Stepping en el lugar</span><span class="ej-ex-detail">5 min calentamiento</span></div>
+        </div>
+        <div class="ej-fuxion-tip">
+          <span class="ej-fuxion-tip-icon">🍵</span>
+          <span class="ej-fuxion-tip-text">Tomá <strong>Thermo T3</strong> 10 minutos antes de entrenar para maximizar la quema de grasa y mejorar tu resistencia.</span>
+        </div>
+      </div>
+    </div>
+    <div class="ej-card reveal rd1">
+      <div class="ej-header-band">
+        <div class="ej-title-band">Energía & vitalidad</div>
+        <div class="ej-badge-band">4–5 veces/semana</div>
+      </div>
+      <div class="ej-body">
+        <p class="ej-tip">"El movimiento matutino es el mejor activador natural. 20 minutos cambian tu estado de ánimo por todo el día."</p>
+        <div class="ej-ejercicios">
+          <div class="ej-ex"><span class="ej-ex-name">Yoga o stretching</span><span class="ej-ex-detail">15–20 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Burpees modificados</span><span class="ej-ex-detail">3 × 10 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Trote suave</span><span class="ej-ex-detail">20–30 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Flexiones de pecho</span><span class="ej-ex-detail">3 × 12 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Respiración consciente</span><span class="ej-ex-detail">5 min al final</span></div>
+        </div>
+        <div class="ej-fuxion-tip">
+          <span class="ej-fuxion-tip-icon">⚡</span>
+          <span class="ej-fuxion-tip-text">Empezá tu día con <strong>Vita Xtra T+</strong>: energía limpia y sostenida sin nerviosismo ni caída de energía a media mañana.</span>
+        </div>
+      </div>
+    </div>
+    <div class="ej-card reveal rd2">
+      <div class="ej-header-band">
+        <div class="ej-title-band">Fuerza & tonificación</div>
+        <div class="ej-badge-band">3 veces/semana</div>
+      </div>
+      <div class="ej-body">
+        <p class="ej-tip">"No necesitás pesas para tener un cuerpo fuerte. El peso corporal es la mejor herramienta para empezar."</p>
+        <div class="ej-ejercicios">
+          <div class="ej-ex"><span class="ej-ex-name">Sentadillas profundas</span><span class="ej-ex-detail">4 × 15 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Puente de glúteos</span><span class="ej-ex-detail">3 × 20 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Fondos de tríceps</span><span class="ej-ex-detail">3 × 12 reps</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Zancadas alternadas</span><span class="ej-ex-detail">3 × 12 c/lado</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Abdominales bicicleta</span><span class="ej-ex-detail">3 × 20 reps</span></div>
+        </div>
+        <div class="ej-fuxion-tip">
+          <span class="ej-fuxion-tip-icon">💪</span>
+          <span class="ej-fuxion-tip-text"><strong>Pre Sport</strong> antes de esta rutina y <strong>Xpeed</strong> durante el entrenamiento para reponer electrolitos y mejorar tu recuperación.</span>
+        </div>
+      </div>
+    </div>
+    <div class="ej-card reveal rd3">
+      <div class="ej-header-band">
+        <div class="ej-title-band">Bienestar & relajación</div>
+        <div class="ej-badge-band">Diario</div>
+      </div>
+      <div class="ej-body">
+        <p class="ej-tip">"El descanso es parte del entrenamiento. Un cuerpo que recupera bien es un cuerpo que progresa."</p>
+        <div class="ej-ejercicios">
+          <div class="ej-ex"><span class="ej-ex-name">Caminata consciente</span><span class="ej-ex-detail">20–30 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Pilates básico</span><span class="ej-ex-detail">20 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Stretching de columna</span><span class="ej-ex-detail">10 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Meditación guiada</span><span class="ej-ex-detail">10 min</span></div>
+          <div class="ej-ex"><span class="ej-ex-name">Respiración 4-7-8</span><span class="ej-ex-detail">5 min</span></div>
+        </div>
+        <div class="ej-fuxion-tip">
+          <span class="ej-fuxion-tip-icon">🌙</span>
+          <span class="ej-fuxion-tip-text"><strong>Berry Balance</strong> es ideal tomarlo antes de dormir para depurar el organismo y promover la recuperación nocturna.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonios">
+  <div class="test-header reveal">
+    <p class="stag">Lo que dicen</p>
+    <h2 class="stitle">Resultados <em>reales</em></h2>
+    <p class="ssub">Personas que transformaron su bienestar con asesoramiento personalizado y los productos Fuxion.</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Empecé con el Thermo T3 y no lo puedo dejar. Perdí 6 kilos en dos meses y me siento con más energía que nunca. Silvina me acompañó en cada paso."</p>
+      <div class="test-author"><div class="test-avatar">MG</div><div><div class="test-name">María G.</div><div class="test-loc">Santa Cruz</div></div></div>
+    </div>
+    <div class="test-card reveal rd1">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"El Vita Xtra T+ cambió mis mañanas. Ya no necesito café y tengo energía hasta la tarde. La atención de Silvina es increíble, siempre disponible."</p>
+      <div class="test-author"><div class="test-avatar">LP</div><div><div class="test-name">Laura P.</div><div class="test-loc">Pico Truncado</div></div></div>
+    </div>
+    <div class="test-card reveal rd2">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-text">"Dudé mucho antes de empezar. Silvina me explicó todo con tanta claridad que me convenció. Hoy estoy en mi segundo mes y los cambios son visibles."</p>
+      <div class="test-author"><div class="test-avatar">CR</div><div><div class="test-name">Claudia R.</div><div class="test-loc">Caleta Olivia</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <p class="stag">Preguntas frecuentes</p>
+      <h2 class="stitle">Todo lo que <em>necesitás saber</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Los productos Fuxion son seguros? ¿Tienen efectos secundarios?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Los productos Fuxion son alimentos nutracéuticos elaborados con ingredientes naturales. No son medicamentos. Están formulados para ser seguros y complementar una alimentación saludable. Ante cualquier condición médica preexistente, se recomienda consultar con tu médico antes de iniciar cualquier plan de suplementación.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Cuánto tiempo tarda en verse resultados?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Los tiempos varían según el producto y los objetivos. En general, con constancia y siguiendo las indicaciones, muchas personas notan mejoras en energía y digestión en las primeras 2-3 semanas. Para control de peso o tonificación, los resultados más visibles suelen aparecer entre el mes 1 y 2, combinando los productos con actividad física y buena alimentación.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Por dónde empiezo si no sé qué producto elegir?<span class="faq-icon">+</span></button>
+        <div class="faq-a">¡Por una consulta gratuita conmigo! La primera asesoría es sin cargo. Escucharte me permite conocer tus objetivos, estilo de vida y estado de salud para recomendarte exactamente lo que necesitás. No existe una fórmula única: cada persona tiene su plan ideal.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Hacen envíos a toda Argentina?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Sí, puedo gestionar envíos a distintos puntos del país. Para consultar disponibilidad y costos de envío a tu localidad, escribime por WhatsApp y te informo los tiempos y opciones de entrega.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Qué es el "Sistema Base" de Fuxion?<span class="faq-icon">+</span></button>
+        <div class="faq-a">El Sistema Base es el protocolo de entrada recomendado para comenzar cualquier objetivo de salud con Fuxion. Incluye una fase de limpieza (Prunex 1), regeneración (Flora Liv) y revitalización (Vita Xtra T+). Prepara al organismo para absorber mejor los demás productos y potencia los resultados.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">¿Puedo combinar varios productos Fuxion?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Sí, muchos productos están diseñados para complementarse entre sí. Por eso es importante la asesoría personalizada: en base a tu objetivo, te armo un plan de combinación inteligente que maximice tus resultados sin duplicar ingredientes innecesariamente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contacto-glow cg1"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="stag">Escribime hoy</p>
+    <h2 class="stitle">Tu consulta es <em>gratis</em></h2>
+    <p class="ssub">Sin compromiso. Contame qué objetivo tenés y te armo un plan personalizado con los productos Fuxion ideales para vos.</p>
+    <div class="contact-grid">
+      <a href="https://wa.me/5492974626722?text=Hola%20Silvina!%20Quiero%20una%20consulta%20gratuita%20sobre%20productos%20Fuxion" class="ccard wa" target="_blank">
+        <div class="ccard-icon">💬</div>
+        <div class="ccard-label">WhatsApp</div>
+        <div class="ccard-val">+54 9 2974 62-6722</div>
+      </a>
+      <a href="mailto:espindolasilvina901@gmail.com" class="ccard">
+        <div class="ccard-icon">✉️</div>
+        <div class="ccard-label">Email</div>
+        <div class="ccard-val">espindolasilvina901@gmail.com</div>
+      </a>
+      <a href="tel:+5492974626722" class="ccard">
+        <div class="ccard-icon">📞</div>
+        <div class="ccard-label">Teléfono</div>
+        <div class="ccard-val">+54 9 2974 62-6722</div>
+      </a>
+      <div class="ccard" style="cursor:default;">
+        <div class="ccard-icon">📍</div>
+        <div class="ccard-label">Ubicación</div>
+        <div class="ccard-val">Pico Truncado, Santa Cruz</div>
+      </div>
+    </div>
+    <a href="https://wa.me/5492974626722?text=Hola%20Silvina!%20Quiero%20una%20consulta%20gratuita%20sobre%20productos%20Fuxion" class="btn-cta-big" target="_blank">
+      Iniciar consulta por WhatsApp →
+    </a>
+    <p class="contact-note">También atiendo por videollamada · Lunes a Sábado · Respuesta rápida</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>Silvina Edith Espindola</strong> — Asesora en Nutrición & Bienestar · Distribuidora autorizada <strong>Fuxion</strong> · Pico Truncado, Santa Cruz, Argentina</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(26,61,26,0.1)' : 'none';
+});
+
+function filterProds(btn, cat) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach((c, i) => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.display = show ? 'block' : 'none';
+    if (show) {
+      c.style.opacity = '0'; c.style.transform = 'translateY(16px)';
+      setTimeout(() => {
+        c.style.transition = 'opacity 0.4s, transform 0.4s';
+        c.style.opacity = '1'; c.style.transform = 'translateY(0)';
+      }, i * 60);
+    }
+  });
+}
+
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { btn.classList.add('open'); answer.classList.add('open'); }
+}
+</script>
+</body>
+</html>
